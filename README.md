@@ -4,20 +4,31 @@
 
 [AGENTS.md](./AGENTS.md)에서 시작해 [문서 색인](./docs/INDEX.md)에서 작업에 필요한 정책만 찾습니다. 예를 들어 버그를 수정할 때는 [수정 범위](./docs/policies/code/change.policy.md)와 [검증 기준](./docs/policies/code/verification.policy.md)을 확인합니다.
 
+## v2.0.0-rc.1 변경 사항
+
+- **작업 범위**에 따라 절차를 고릅니다. 작은 수정은 한 세션에서 검증하고, 여러 저장소의 계약을 바꿀 때는 생산자와 소비자별로 확인합니다.
+- **검증 결과**는 통과·실패·미실행으로 나눕니다. 자체 검증과 독립 검토를 구분합니다.
+- **작업 재개** 시 인계 기록과 실제 파일을 대조합니다. 기존 V1 인계 문서와 QA 기록은 계속 사용할 수 있습니다.
+
+기존 지침이 있다면 [실행 전략](./docs/strategies/harness-engineering.policy.md)의 변경부터 비교하세요. [V1 기준선](https://github.com/kimrakji/.agents/tree/v1.0.0)은 별도 태그에서 확인할 수 있습니다.
+
 ## 사용 방법
 
 ### 공통 지침 연결
 
-Git으로 v1.0.0을 받습니다. 아래 명령은 `~/.agents`가 비어 있거나 아직 없을 때 사용합니다.
+기본 브랜치의 공통 문서를 받습니다. 아래 명령은 `~/.agents`가 비어 있거나 아직 없을 때 사용합니다.
 
 ```sh
-git clone --branch v1.0.0 --depth 1 https://github.com/kimrakji/.agents.git "$HOME/.agents"
+git clone --depth 1 https://github.com/kimrakji/.agents.git "$HOME/.agents"
 ```
 
 이미 사용 중인 디렉터리라면 별도 경로에 복제해 필요한 문서만 비교하세요. 복제한 뒤 에이전트의 전역 지침에 다음 문장을 추가합니다. 설치 위치가 다르면 경로를 맞춥니다.
 
 ```text
-요청을 처리할 때 ~/.agents/AGENTS.md를 열고 해당 문서의 안내에 따라 필요한 정책을 확인한다.
+새 작업을 시작하거나 대상이 바뀌면 ~/.agents/AGENTS.md를 열고 필요한 정책을 확인한다.
+작업 범위를 지키고 기존 사용자 변경을 보존한다. Git 이력 변경이나 운영 배포는 요청한 경우에만 수행한다.
+장기 작업, 여러 저장소의 변경, 인계 재개에는 ~/.agents/docs/strategies/harness-engineering.policy.md를 참조한다.
+변경 후 관련 검증을 실행하고 통과·실패·미실행을 구분해 보고한다.
 ```
 
 새 세션에서 아래와 같이 확인할 수 있습니다.
@@ -44,7 +55,7 @@ git clone --branch v1.0.0 --depth 1 https://github.com/kimrakji/.agents.git "$HO
 
 ## 기존 설치에서 전환
 
-v1.0.0은 공통 문서만 제공합니다. 이전 Claude Code 설치 스크립트로 `CLAUDE.md`, `specs/`, `workflows/`, `commands/`를 연결했다면 기존 복제본을 유지한 채 별도 경로에서 시작하세요. 기존 복제본을 바로 업데이트하면 해당 파일을 참조하는 심볼릭 링크가 끊어질 수 있습니다.
+이 저장소는 공통 문서만 제공합니다. 이전 Claude Code 설치 스크립트로 `CLAUDE.md`, `specs/`, `workflows/`, `commands/`를 연결했다면 기존 복제본을 유지한 채 별도 경로에서 시작하세요. 기존 복제본을 바로 업데이트하면 해당 파일을 참조하는 심볼릭 링크가 끊어질 수 있습니다.
 
 ## 공개 범위
 
