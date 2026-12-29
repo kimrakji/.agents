@@ -57,6 +57,27 @@ git clone --depth 1 https://github.com/kimrakji/.agents.git "$HOME/.agents"
 
 이 저장소는 공통 문서만 제공합니다. 이전 Claude Code 설치 스크립트로 `CLAUDE.md`, `specs/`, `workflows/`, `commands/`를 연결했다면 기존 복제본을 유지한 채 별도 경로에서 시작하세요. 기존 복제본을 바로 업데이트하면 해당 파일을 참조하는 심볼릭 링크가 끊어질 수 있습니다.
 
+## 로컬 설정 분리
+
+공통 문서는 이 저장소에서 직접 수정합니다. 개인 설정과 업무 관련 예시는 아래 선택 파일에 보관합니다. 어느 파일도 없으면 공통 지침만 적용됩니다.
+
+| 경로 | 용도 |
+| --- | --- |
+| `personal/preferences.md` | 개인 선호와 작업 경로별 워크스페이스 키 |
+| `company/<키>.md` | 해당 워크스페이스에서만 사용하는 지침과 예시 |
+
+예를 들어 개인 설정에 `~/work/demo`와 그 하위 경로의 키를 `demo`로 지정하면, 그 경로에서 작업할 때만 `company/demo.md`를 확인합니다. 이 파일에도 적용할 경로를 명시하세요.
+
+저장소 루트에서 아래 명령으로 제외 규칙과 다음 커밋에 포함될 변경을 확인할 수 있습니다.
+
+```sh
+git check-ignore -v personal/preferences.md company/demo.md
+git status --short
+git diff --cached
+```
+
+`.gitignore`는 이미 추적하는 문서에 쓴 내용을 숨기지 않습니다. 비공개 내용은 처음부터 로컬 파일에만 작성하고, 필요한 백업은 따로 보관하세요.
+
 ## 공개 범위
 
 공통 정책과 범용 예시만 관리합니다. 사용자 설정, 프로젝트 내부 문서, 인증 정보, 설치된 스킬 및 플러그인은 공개 대상에서 제외합니다. 새 문서를 추가할 때는 내용을 검토한 뒤 [.gitignore](./.gitignore)의 허용 목록과 관련 색인을 갱신합니다.

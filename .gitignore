@@ -35,3 +35,15 @@
 !/docs/strategies/harness-engineering.policy.md
 !/docs/templates/AGENTS.template.md
 !/docs/templates/README.template.md
+
+# 로컬 전용 파일은 위 허용 목록과 별도로 제외한다.
+/personal/
+/company/
+/.harness/
+/skills/
+/plugins/
+/.skill-lock.json
+/.orca-skill-digests/
+.env
+.env.*
+*.local.md
