@@ -14,7 +14,7 @@
 !/.gitignore
 !/AGENTS.md
 !/README.md
-!/docs/INDEX.md
+!/docs/index.md
 !/docs/policies/agents/response.policy.md
 !/docs/policies/code/architecture.policy.md
 !/docs/policies/code/architectures/layered.policy.md

@@ -1,13 +1,10 @@
-# Document Reference Policies: 문서 참조 정책
+# 참조
 
-- 전역 문서는 기본 운영 정책과 공통 패턴 후보를 제공한다.
-- 실제 작업에는 현재 저장소의 `AGENTS.md`와 프로젝트 문서를 전역 문서보다 우선 적용한다.
-- 장기 실행형 AI 작업, 다중 에이전트 협업, 반복 QA가 필요한 작업은 관련 AI 전략 문서를 추가로 확인한다.
-- 구조 설계, 디렉터리 배치, 레이어 분리, 모듈 경계 정의가 필요한 작업은 먼저 공통 **코드 아키텍처** 정책을 확인한 뒤, 프로젝트가 채택한 아키텍처 패턴 문서를 추가로 확인한다.
-- 프로젝트의 `@/docs/architecture.md`가 존재하면 아키텍처 패턴 선택과 예외 정책의 최종 기준으로 사용한다.
-- 프로젝트 문서가 특정 패턴을 확정하지 않았다면 작업 성격에 맞는 기본 패턴 문서 하나를 먼저 선택한다.
-- 다른 패턴 정책이 실제 구조를 설명하는 데 꼭 필요하면 예외 패턴으로 제한적으로 병행할 수 있다. 이때 어떤 정책을 기본으로 삼고 어떤 정책을 예외로 썼는지 응답이나 작업 메모에서 명시한다.
-- 전역 패턴 문서는 기본 템플릿이며, 저장소 전용 정책과 충돌하면 더 구체적인 프로젝트 문서를 우선 적용한다.
-- 현재 전역 AI 전략 문서는 [harness-engineering.policy.md](../../strategies/harness-engineering.policy.md)를 참조한다.
-- 현재 전역 아키텍처 패턴 문서는 [layered.policy.md](../code/architectures/layered.policy.md), [mvc.policy.md](../code/architectures/mvc.policy.md)를 참조한다.
-- 새 모델이나 새 트렌드에 맞는 전략이 생기면 관련 패턴 문서를 교체하거나 추가하고, 이 문서는 최소한만 수정한다.
+- 프로젝트 규칙을 공통 기본값보다 우선한다.
+- 장기 작업·다중 역할·반복 QA에는 [전략](../../strategies/harness-engineering.policy.md)의 해당 절을 확인한다.
+
+- 설계·배치·레이어·모듈 경계 변경 전 [아키텍처](../code/architecture.policy.md)와 채택 패턴을 확인한다.
+- `@/docs/architecture.md`가 있으면 패턴·예외의 최종 기준이다.
+- 미정이면 [레이어드](../code/architectures/layered.policy.md) 또는 [MVC](../code/architectures/mvc.policy.md) 중 맞는 하나를 고른다.
+- 다른 패턴은 기존 구조 설명에 필요할 때만 함께 보고 기본과 예외를 구분한다.
+- 전략·패턴의 교체는 참조 연결부터 최소 수정한다.
